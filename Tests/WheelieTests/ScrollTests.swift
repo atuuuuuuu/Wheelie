@@ -1,6 +1,6 @@
 import CoreGraphics
 import XCTest
-@testable import Scrollr
+@testable import Wheelie
 
 final class ScrollTests: XCTestCase {
     private func decide(phased: Bool = false, enabled: Bool = true, autoDetect: Bool = true,

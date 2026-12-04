@@ -27,8 +27,8 @@ private struct GeneralPane: View {
                     HStack(spacing: 12) {
                         Image(systemName: "hand.raised.fill").font(.title2).foregroundStyle(.orange)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Scrollr needs your permission").font(.headline)
-                            Text("Turn Scrollr on in \(Controller.accessibilityName) so it can change the direction of mouse scrolls.")
+                            Text("Wheelie needs your permission").font(.headline)
+                            Text("Turn Wheelie on in \(Controller.accessibilityName) so it can change the direction of mouse scrolls.")
                                 .font(.callout).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -56,7 +56,7 @@ private struct GeneralPane: View {
                 Toggle("Launch at login", isOn: Binding(get: { app.launchAtLogin }, set: app.setLaunchAtLogin))
                 Toggle(isOn: $app.showIcon) {
                     Text("Show in menu bar")
-                    Text("When hidden, open Scrollr again from Applications to get the icon and Settings back.")
+                    Text("When hidden, open Wheelie again from Applications to get the icon and Settings back.")
                 }
             }
 
@@ -69,7 +69,7 @@ private struct GeneralPane: View {
         }
         .formStyle(.grouped)
         .animation(.snappy, value: app.trusted)
-        .confirmationDialog("Restore all Scrollr settings to their defaults?", isPresented: $confirmReset) {
+        .confirmationDialog("Restore all Wheelie settings to their defaults?", isPresented: $confirmReset) {
             Button("Restore Defaults", role: .destructive, action: app.restoreDefaults)
         } message: {
             Text("Scrolling is reversed for every mouse again, detection is turned on and Launch at login is turned off.")
@@ -88,8 +88,8 @@ private struct MicePane: View {
                 Toggle(isOn: $app.autoDetect.animation(.snappy)) {
                     Text("Detect mice automatically")
                     Text(app.autoDetect
-                         ? "Scrollr reverses only the mice listed below, and only while they are connected."
-                         : "Every scroll wheel is reversed, including mice Scrollr can't identify.")
+                         ? "Wheelie reverses only the mice listed below, and only while they are connected."
+                         : "Every scroll wheel is reversed, including mice Wheelie can't identify.")
                 }
             }
 
@@ -142,7 +142,7 @@ private struct AboutPane: View {
     var body: some View {
         VStack(spacing: 10) {
             AppIconView().frame(width: 96, height: 96)
-            Text("Scrollr").font(.system(.title, design: .rounded, weight: .bold))
+            Text("Wheelie").font(.system(.title, design: .rounded, weight: .bold))
             Text("Version \(info["CFBundleShortVersionString"] as? String ?? "–") (\(info["CFBundleVersion"] as? String ?? "–"))")
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)
@@ -150,8 +150,8 @@ private struct AboutPane: View {
                 .font(.system(.body, design: .rounded))
                 .padding(.top, 4)
             HStack(spacing: 16) {
-                Link("GitHub", destination: URL(string: "https://github.com/atuuuuuuu/Scrollr")!)
-                Link("Report an Issue", destination: URL(string: "https://github.com/atuuuuuuu/Scrollr/issues")!)
+                Link("GitHub", destination: URL(string: "https://github.com/atuuuuuuu/Wheelie")!)
+                Link("Report an Issue", destination: URL(string: "https://github.com/atuuuuuuu/Wheelie/issues")!)
             }
             .padding(.top, 6)
             Text(info["NSHumanReadableCopyright"] as? String ?? "")

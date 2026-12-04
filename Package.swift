@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "Scrollr",
+    name: "Wheelie",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "Scrollr", path: "Sources/Scrollr"),
-        .testTarget(name: "ScrollrTests", dependencies: ["Scrollr"], path: "Tests/ScrollrTests"),
+        .executableTarget(name: "Wheelie", path: "Sources/Wheelie"),
+        .testTarget(name: "WheelieTests", dependencies: ["Wheelie"], path: "Tests/WheelieTests"),
     ]
 )

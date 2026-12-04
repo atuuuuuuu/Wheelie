@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct ScrollrApp: App {
+struct WheelieApp: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
     @Environment(\.openSettings) private var openSettings
     /// Observed here so the menu bar redraws as soon as `showIcon` changes. Set after the art check in `init`.
@@ -33,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Captured from the menu bar label, the one view that is always alive while the icon shows.
     var openSettings: OpenSettingsAction?
 
-    /// Opening Scrollr again (Finder, Spotlight) brings a hidden menu bar icon back and shows Settings.
+    /// Opening Wheelie again (Finder, Spotlight) brings a hidden menu bar icon back and shows Settings.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         app.showIcon = true
         DispatchQueue.main.async { [self] in // after the label has appeared and handed over openSettings
@@ -48,7 +48,7 @@ private struct MenuIcon: View {
     @ObservedObject var app: Controller
     var body: some View {
         Image(nsImage: app.active ? Brand.menuIcon : Brand.menuIconPaused)
-            .accessibilityLabel("Scrollr: \(app.status)")
+            .accessibilityLabel("Wheelie: \(app.status)")
     }
 }
 
@@ -76,7 +76,7 @@ private struct MenuContent: View {
             openSettings()
         }
         .keyboardShortcut(",")
-        Button("Quit Scrollr") { NSApp.terminate(nil) }.keyboardShortcut("q")
+        Button("Quit Wheelie") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
 }
 

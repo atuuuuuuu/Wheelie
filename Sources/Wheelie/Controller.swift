@@ -18,7 +18,7 @@ final class Controller: ObservableObject {
     @Published private(set) var mice: [Mice.Mouse] = []
     @Published private(set) var trusted = AXIsProcessTrusted()
     @Published private(set) var launchAtLogin = SMAppService.mainApp.status == .enabled
-    /// What the last scroll came from and what Scrollr did with it, for the live check in Settings.
+    /// What the last scroll came from and what Wheelie did with it, for the live check in Settings.
     @Published private(set) var lastScroll: String?
 
     private let hid = Mice()

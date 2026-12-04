@@ -1,8 +1,8 @@
 #!/bin/bash
-# Build Scrollr.app (Apple silicon + Intel).
+# Build Wheelie.app (Apple silicon + Intel).
 #
 #   Scripts/build.sh            build, sign with your Apple Development certificate, install to /Applications, launch
-#   Scripts/build.sh release    build, sign ad-hoc and zip it to build/Scrollr-macOS.zip for a GitHub release
+#   Scripts/build.sh release    build, sign ad-hoc and zip it to build/Wheelie-macOS.zip for a GitHub release
 #
 # A stable signature keeps macOS from asking for permission again after every rebuild.
 # The release zip is signed ad-hoc so it carries no personal certificate details.
@@ -12,16 +12,16 @@ MODE=${1:-install}
 ARGS=(-c release --arch arm64 --arch x86_64)
 swift build "${ARGS[@]}"
 
-APP=build/Scrollr.app
+APP=build/Wheelie.app
 rm -rf "$APP" && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$(swift build "${ARGS[@]}" --show-bin-path)/Scrollr" "$APP/Contents/MacOS/"
+cp "$(swift build "${ARGS[@]}" --show-bin-path)/Wheelie" "$APP/Contents/MacOS/"
 cp Info.plist "$APP/Contents/"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 
 if [[ $MODE == release ]]; then
   codesign --force --options runtime --sign - "$APP"
-  (cd build && rm -f Scrollr-macOS.zip && ditto -c -k --keepParent Scrollr.app Scrollr-macOS.zip)
-  shasum -a 256 build/Scrollr-macOS.zip
+  (cd build && rm -f Wheelie-macOS.zip && ditto -c -k --keepParent Wheelie.app Wheelie-macOS.zip)
+  shasum -a 256 build/Wheelie-macOS.zip
   exit 0
 fi
 
@@ -34,7 +34,7 @@ if [[ "$(spctl -a -t exec "$APP" 2>&1 || true)" == *CERT_REVOKED* ]]; then
   exit 1
 fi
 
-pkill -x Scrollr 2>/dev/null || true
-rm -rf /Applications/Scrollr.app && ditto "$APP" /Applications/Scrollr.app
-open /Applications/Scrollr.app
-echo "Installed /Applications/Scrollr.app (signed with ${IDENTITY:-ad-hoc})"
+pkill -x Wheelie 2>/dev/null || true
+rm -rf /Applications/Wheelie.app && ditto "$APP" /Applications/Wheelie.app
+open /Applications/Wheelie.app
+echo "Installed /Applications/Wheelie.app (signed with ${IDENTITY:-ad-hoc})"

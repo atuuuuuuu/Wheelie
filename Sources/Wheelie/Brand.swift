@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Scrollr's identity: a mouse outline holding a pair of opposite arrows, on a coral-to-raspberry tile.
+/// Wheelie's identity: a mouse outline holding a pair of opposite arrows, on a coral-to-raspberry tile.
 enum Brand {
     static let coral = Color(red: 1.00, green: 0.48, blue: 0.27)      // #FF7A45
     static let raspberry = Color(red: 0.91, green: 0.21, blue: 0.42)  // #E8366B
@@ -70,7 +70,7 @@ struct AppIconView: View {
     }
 }
 
-/// `Scrollr --render-art <dir>` writes the icon set and README art from the views above.
+/// `Wheelie --render-art <dir>` writes the icon set and README art from the views above.
 enum ArtRenderer {
     @MainActor static func run(_ dir: String) {
         let out = URL(fileURLWithPath: dir)
@@ -106,7 +106,7 @@ private struct Banner: View {
         HStack(spacing: height * 0.08) {
             AppIconView().frame(width: height * 0.62, height: height * 0.62)
             VStack(alignment: .leading, spacing: height * 0.03) {
-                Text("Scrollr")
+                Text("Wheelie")
                     .font(.system(size: height * 0.21, weight: .bold, design: .rounded))
                     .foregroundStyle(Color(white: 0.1))
                 Text("Reverse your mouse.\nKeep your trackpad.")
