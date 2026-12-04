@@ -220,5 +220,11 @@ mouse, and a notarized build.
 
 If Wheelie fixed your scroll wheel, a ⭐ helps other Mac users find it.
 
-Also by atu: **[Convrt](https://github.com/atuuuuuuu/Convrt)**, hold Shift while dragging a file to convert it
-(HEIC to JPG, MOV to MP4, images to PDF and more), fully offline.
+## More by atu
+
+- [Convrt](https://github.com/atuuuuuuu/Convrt): hold Shift while dragging a file to convert it (HEIC to JPG, MOV to MP4, images to PDF). macOS.
+- [Ejectr](https://github.com/atuuuuuuu/Ejectr): tells you which app is stopping a drive from ejecting. macOS.
+- [Crispwall](https://github.com/atuuuuuuu/crispwall): make any picture a sharp wallpaper for your exact screen.
+- [Hookline](https://github.com/atuuuuuuu/hookline): see the parts of every song on Spotify's progress bar and loop any part.
+- [Unpacked](https://github.com/atuuuuuuu/unpacked): explore your Spotify, Instagram and YouTube data exports in the browser.
+- [Humanizer](https://github.com/atuuuuuuu/humanizer): find the sentences that read machine-made and rewrite only those.
