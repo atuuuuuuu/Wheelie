@@ -24,6 +24,11 @@ one mouse but not another, and uses no measurable CPU while you work.
   <a href="assets/demo.mp4">Watch the MP4</a></sub>
 </div>
 
+<div align="center">
+  <a href="assets/wheelie-intro.mp4"><img src="assets/wheelie-intro-poster.jpg" alt="Wheelie intro video: a 23-second animated overview. Click to watch." width="100%"></a>
+  <br><sub>Intro video, 23 s: <a href="assets/wheelie-intro.mp4">16:9</a> · <a href="assets/wheelie-intro-vertical.mp4">9:16</a>. Made in code with <a href="video">Remotion</a>.</sub>
+</div>
+
 ## How it works
 
 <table>
